@@ -45,11 +45,7 @@ export default function Footer() {
                   Projects
                 </a>
               </li>
-              <li>
-                <a href="#contact" className="text-gray-400 hover:text-accent-green transition-colors duration-300">
-                  Contact
-                </a>
-              </li>
+             
             </ul>
           </div>
 

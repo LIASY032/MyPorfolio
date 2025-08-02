@@ -76,7 +76,7 @@ export default function SkillsSection() {
           <h2 className={`text-4xl md:text-5xl font-cyber font-bold mb-6 transition-all duration-1000 ${
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
           }`}>
-            <span className="bg-gradient-to-r from-accent-green to-primary-purple bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-accent-green to-primary-purple bg-clip-text">
               Skills & Expertise
             </span>
           </h2>
