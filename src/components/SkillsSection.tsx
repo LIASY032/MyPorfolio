@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import HolographicFrame from './HolographicFrame';
+import UnicornCard from './UnicornCard';
 
 interface Skill {
   name: string;
@@ -36,36 +36,46 @@ export default function SkillsSection() {
   }, []);
 
   const skills: Skill[] = [
-    { name: 'React', level: 90, color: 'accent-green', icon: '⚛️' },
-    { name: 'Next.js', level: 85, color: 'primary-purple', icon: '▲' },
-    { name: 'TypeScript', level: 88, color: 'accent-green', icon: '📘' },
-    { name: 'JavaScript', level: 92, color: 'accent-gold', icon: '💛' },
-    { name: 'Node.js', level: 80, color: 'primary-purple', icon: '🟢' },
-    { name: 'Tailwind CSS', level: 95, color: 'accent-green', icon: '🎨' },
-    { name: 'UI/UX Design', level: 85, color: 'primary-purple', icon: '🎯' },
-    { name: 'Git', level: 88, color: 'accent-gold', icon: '📝' },
+    { name: 'React / Next.js', level: 95, color: 'accent-green', icon: '⚛️' },
+    { name: 'Java / Spring Boot', level: 90, color: 'primary-purple', icon: '☕' },
+    { name: 'Python', level: 85, color: 'accent-gold', icon: '🐍' },
+    { name: 'TypeScript', level: 92, color: 'accent-green', icon: '📘' },
+    { name: 'Vue.js', level: 88, color: 'primary-purple', icon: '🟢' },
+    { name: 'C# / .NET', level: 85, color: 'accent-gold', icon: '#️⃣' },
+    { name: 'SQL / NoSQL', level: 88, color: 'accent-green', icon: '🗄️' },
+    { name: 'DevOps', level: 82, color: 'primary-purple', icon: '🚀' },
   ];
 
   const categories = [
     {
-      title: 'Frontend Development',
-      skills: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Tailwind CSS'],
+      title: 'Front End',
+      skills: ['React', 'Vue', 'Next.js'],
       color: 'accent-green'
     },
     {
-      title: 'Backend Development',
-      skills: ['Node.js', 'Express', 'MongoDB', 'PostgreSQL', 'REST APIs'],
+      title: 'Back End',
+      skills: ['Node.js', 'Express.js', 'ASP.Net Core', 'Laravel', 'Spring Boot'],
       color: 'primary-purple'
     },
     {
-      title: 'Design Tools',
-      skills: ['Figma', 'Adobe XD', 'Photoshop', 'Illustrator', 'Sketch'],
+      title: 'Programming Languages',
+      skills: ['C#', 'Java', 'JavaScript', 'TypeScript', 'PHP', 'Python'],
       color: 'accent-gold'
     },
     {
-      title: 'Other Skills',
-      skills: ['Git', 'Docker', 'AWS', 'CI/CD', 'Agile'],
+      title: 'Databases & Cache',
+      skills: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'Microsoft SQL'],
+      color: 'accent-green'
+    },
+    {
+      title: 'DevOps & CI',
+      skills: ['Docker', 'Git', 'Webpack', 'Vite', 'Maven', 'Kubernetes'],
       color: 'primary-purple'
+    },
+    {
+      title: 'Testing',
+      skills: ['JUnit', 'NUnit', 'Jest', 'Playwright', 'Selenium'],
+      color: 'accent-gold'
     }
   ];
 
@@ -112,27 +122,22 @@ export default function SkillsSection() {
         </div>
 
         {/* 技能分类 */}
-        <div className={`grid md:grid-cols-2 lg:grid-cols-4 gap-6 transition-all duration-1000 delay-700 ${
+        <div className={`grid md:grid-cols-2 lg:grid-cols-3 gap-6 transition-all duration-1000 delay-700 ${
           isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
         }`}>
           {categories.map((category, index) => (
-            <HolographicFrame 
-              key={category.title}
-              className="p-6 hover:scale-105 transition-all duration-300"
-              style={{ animationDelay: `${index * 200}ms` }}
-            >
-              <h3 className={`text-xl font-cyber font-bold mb-4 text-${category.color}`}>
-                {category.title}
-              </h3>
-              <div className="space-y-2">
-                {category.skills.map((skill) => (
-                  <div key={skill} className="flex items-center space-x-2">
-                    <div className={`w-2 h-2 bg-${category.color} rounded-full`}></div>
-                    <span className="text-gray-300 text-sm">{skill}</span>
-                  </div>
-                ))}
-              </div>
-            </HolographicFrame>
+            <div key={category.title} style={{ animationDelay: `${index * 200}ms` }}>
+              <UnicornCard title={category.title} className="w-full h-full">
+                <div className="space-y-2">
+                  {category.skills.map((skill) => (
+                    <div key={skill} className="flex items-center space-x-2">
+                      <div className="w-2 h-2 bg-cyan-400 rounded-full"></div>
+                      <span className="text-gray-700 text-sm">{skill}</span>
+                    </div>
+                  ))}
+                </div>
+              </UnicornCard>
+            </div>
           ))}
         </div>
 
@@ -146,19 +151,19 @@ export default function SkillsSection() {
           <div className="flex justify-center space-x-4">
             <div className="flex items-center space-x-2">
               <div className="w-3 h-3 bg-accent-green rounded-full animate-pulse-glow"></div>
-              <span className="text-accent-green text-sm">Frontend Expert</span>
+              <span className="text-accent-green text-sm">Full Stack Developer</span>
             </div>
             <div className="flex items-center space-x-2">
               <div className="w-3 h-3 bg-primary-purple rounded-full animate-pulse-glow" style={{animationDelay: '0.5s'}}></div>
-              <span className="text-primary-purple text-sm">Full Stack</span>
+              <span className="text-primary-purple text-sm">AWS Certified</span>
             </div>
             <div className="flex items-center space-x-2">
               <div className="w-3 h-3 bg-accent-gold rounded-full animate-pulse-glow" style={{animationDelay: '1s'}}></div>
-              <span className="text-accent-gold text-sm">UI/UX Design</span>
+              <span className="text-accent-gold text-sm">Problem Solver</span>
             </div>
           </div>
         </div>
       </div>
     </section>
   );
-} 
+}

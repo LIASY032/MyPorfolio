@@ -2,6 +2,7 @@ import StarsBackground from '@/components/StarsBackground';
 import Navbar from '@/components/Navbar';
 import HeroSection from '@/components/HeroSection';
 import AboutSection from '@/components/AboutSection';
+import ExperienceSection from '@/components/ExperienceSection';
 import SkillsSection from '@/components/SkillsSection';
 import ProjectsSection from '@/components/ProjectsSection';
 import Footer from '@/components/Footer';
@@ -20,6 +21,9 @@ export default function Home() {
       
       {/* 关于我 */}
       <AboutSection />
+
+      {/* 经验 */}
+      <ExperienceSection />
       
       {/* 技能 */}
       <SkillsSection />

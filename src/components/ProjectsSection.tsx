@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import UnicornCard from './UnicornCard';
 
 interface Project {
   id: number;
@@ -10,7 +11,7 @@ interface Project {
   technologies: string[];
   category: string;
   link: string;
-  github: string;
+  github?: string;
 }
 
 export default function ProjectsSection() {
@@ -42,74 +43,48 @@ export default function ProjectsSection() {
   const projects: Project[] = [
     {
       id: 1,
-      title: 'Futuristic Portfolio',
-      description: 'A futuristic personal portfolio website built with Next.js and Tailwind CSS, featuring responsive design and smooth animations.',
+      title: 'Classics for a Cause',
+      description: 'A premier discount club platform offering shopping rewards, exclusive discounts, and cashback deals. Implemented full stack features including blog page and backoffice system.',
       image: '/api/placeholder/400/300',
-      technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
+      technologies: ['Spring Boot', 'Java', 'React', 'Next.js', 'Vite', 'SEO'],
       category: 'web',
-      link: '#',
-      github: '#'
+      link: 'https://classicsforacause.com.au',
+      // github: '#' // Private commercial project
     },
     {
       id: 2,
-      title: 'AI Task Management System',
-      description: 'An AI-powered task management system with natural language processing, automatic categorization, and smart reminders.',
+      title: 'Golden Matrix Group',
+      description: 'Official website for a global iGaming leader (Nasdaq: GMGI). Delivered 90% of the site built with Next.js and Vite as project lead.',
       image: '/api/placeholder/400/300',
-      technologies: ['React', 'Node.js', 'OpenAI API', 'MongoDB'],
-      category: 'ai',
-      link: '#',
-      github: '#'
+      technologies: ['Next.js', 'Vite', 'React', 'Tailwind CSS'],
+      category: 'web',
+      link: 'https://goldenmatrix.com',
     },
     {
       id: 3,
-      title: 'Virtual Reality Experience Platform',
-      description: 'A VR/AR experience platform where users can create and share virtual reality content, supporting multiple VR devices.',
+      title: 'GM-AG System',
+      description: 'Configurable and scalable iGaming platform. Delivered Backoffice and API services, and managed external client integrations.',
       image: '/api/placeholder/400/300',
-      technologies: ['Unity', 'C#', 'WebXR', 'Three.js'],
-      category: 'vr',
-      link: '#',
-      github: '#'
+      technologies: ['Spring Boot', 'Java', 'React', 'Next.js', 'Vue', 'Vite'],
+      category: 'platform',
+      link: '#', // Internal system likely
     },
     {
       id: 4,
-      title: 'Blockchain Digital Art Marketplace',
-      description: 'A blockchain-based digital art NFT marketplace supporting artist creation, trading, and showcasing of digital artworks.',
+      title: 'Game Data Automation',
+      description: 'Automated game data collection and verification system. Uses Python, Playwright, and Selenium for extraction and OCR for CAPTCHA handling.',
       image: '/api/placeholder/400/300',
-      technologies: ['Solidity', 'React', 'Web3.js', 'IPFS'],
-      category: 'blockchain',
-      link: '#',
-      github: '#'
-    },
-    {
-      id: 5,
-      title: 'Smart Home Control Center',
-      description: 'A smart home control center application supporting unified management and automated control of various smart devices.',
-      image: '/api/placeholder/400/300',
-      technologies: ['React Native', 'IoT', 'MQTT', 'Node.js'],
-      category: 'iot',
-      link: '#',
-      github: '#'
-    },
-    {
-      id: 6,
-      title: 'Data Visualization Dashboard',
-      description: 'A real-time data visualization dashboard supporting multiple chart types and live data updates.',
-      image: '/api/placeholder/400/300',
-      technologies: ['D3.js', 'React', 'WebSocket', 'Express'],
-      category: 'data',
-      link: '#',
-      github: '#'
+      technologies: ['Python', 'Playwright', 'Selenium', 'OpenCV', 'Tesseract'],
+      category: 'automation',
+      link: '#', // Internal tool
     }
   ];
 
   const categories = [
     { id: 'all', name: 'All', color: 'accent-green' },
     { id: 'web', name: 'Web Development', color: 'primary-purple' },
-    { id: 'ai', name: 'Artificial Intelligence', color: 'accent-gold' },
-    { id: 'vr', name: 'Virtual Reality', color: 'primary-purple' },
-    { id: 'blockchain', name: 'Blockchain', color: 'accent-green' },
-    { id: 'iot', name: 'Internet of Things', color: 'accent-gold' },
-    { id: 'data', name: 'Data Visualization', color: 'primary-purple' }
+    { id: 'platform', name: 'Platform', color: 'accent-gold' },
+    { id: 'automation', name: 'Automation', color: 'accent-green' },
   ];
 
   const filteredProjects = activeCategory === 'all' 
@@ -152,58 +127,58 @@ export default function ProjectsSection() {
         </div>
 
         {/* 项目网格 */}
-        <div className={`grid md:grid-cols-2 lg:grid-cols-3 gap-8 transition-all duration-1000 delay-700 ${
+        <div className={`grid md:grid-cols-2 lg:grid-cols-2 gap-8 transition-all duration-1000 delay-700 ${
           isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
         }`}>
           {filteredProjects.map((project, index) => (
-            <div
-              key={project.id}
-              className="bg-gradient-to-br from-space-dark to-space-darker rounded-xl border border-accent-green/20 hover:glow transition-all duration-300 transform hover:scale-105 overflow-hidden"
-              style={{ animationDelay: `${index * 100}ms` }}
-            >
-              {/* 项目图片 */}
-              <div className="relative h-48 bg-gradient-to-br from-primary-purple/20 to-accent-green/20 flex items-center justify-center">
-                <div className="text-6xl opacity-20">🚀</div>
-                <div className="absolute inset-0 bg-gradient-to-t from-space-dark/50 to-transparent"></div>
-              </div>
+            <div key={project.id} style={{ animationDelay: `${index * 100}ms` }}>
+              <UnicornCard
+                className="w-full h-full"
+                title={project.title}
+                code={project.category.toUpperCase()}
+              >
+                <div className="flex flex-col h-full">
+                  <p className="text-gray-700 leading-relaxed mb-4 flex-grow">
+                    {project.description}
+                  </p>
 
-              {/* 项目内容 */}
-              <div className="p-6">
-                <h3 className="text-xl font-cyber font-bold text-white mb-3">
-                  {project.title}
-                </h3>
-                <p className="text-gray-400 text-sm mb-4 leading-relaxed">
-                  {project.description}
-                </p>
+                  <div className="flex flex-wrap gap-2 mb-6">
+                    {project.technologies.map((tech) => (
+                      <span key={tech} className="px-2 py-1 bg-cyan-50 text-cyan-700 text-xs rounded border border-cyan-200">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
 
-                {/* 技术标签 */}
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2 py-1 bg-accent-green/10 text-accent-green text-xs rounded"
-                    >
-                      {tech}
-                    </span>
-                  ))}
+                  <div className="flex space-x-3 mt-auto">
+                    {project.link !== '#' ? (
+                       <a
+                       href={project.link}
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       className="flex-1 bg-cyan-500/90 hover:bg-cyan-600 text-white text-center py-2 rounded-lg transition-all duration-300"
+                     >
+                       Visit Site
+                     </a>
+                    ) : (
+                      <span className="flex-1 bg-gray-300 text-gray-500 text-center py-2 rounded-lg cursor-not-allowed">
+                        Internal System
+                      </span>
+                    )}
+                   
+                    {project.github && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-4 py-2 border border-cyan-400 text-cyan-700 rounded-lg hover:bg-cyan-50 transition-all duration-300"
+                      >
+                        GitHub
+                      </a>
+                    )}
+                  </div>
                 </div>
-
-                {/* 项目链接 */}
-                <div className="flex space-x-3">
-                  <a
-                    href={project.link}
-                    className="flex-1 bg-gradient-to-r from-accent-green to-primary-purple text-white text-center py-2 rounded-lg hover:glow transition-all duration-300"
-                  >
-                    View Demo
-                  </a>
-                  <a
-                    href={project.github}
-                    className="px-4 py-2 border border-accent-green text-accent-green rounded-lg hover:bg-accent-green hover:text-white transition-all duration-300"
-                  >
-                    GitHub
-                  </a>
-                </div>
-              </div>
+              </UnicornCard>
             </div>
           ))}
         </div>
@@ -213,10 +188,12 @@ export default function ProjectsSection() {
           isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
         }`}>
           <a
-            href="#"
+            href="https://github.com/LIASY032"
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center space-x-2 px-8 py-4 border-2 border-accent-green text-accent-green rounded-lg hover:bg-accent-green hover:text-white transition-all duration-300"
           >
-            <span>View More Projects</span>
+            <span>View More on GitHub</span>
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
@@ -225,4 +202,4 @@ export default function ProjectsSection() {
       </div>
     </section>
   );
-} 
+}

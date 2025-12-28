@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import UnicornCard from './UnicornCard';
 
 export default function ContactSection() {
   const [isVisible, setIsVisible] = useState(false);
@@ -90,7 +91,7 @@ export default function ContactSection() {
           <p className={`text-gray-400 text-lg mt-6 transition-all duration-1000 delay-500 ${
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
           }`}>
-            Let's create amazing digital experiences together
+            Let&apos;s create amazing digital experiences together
           </p>
         </div>
 
@@ -101,29 +102,25 @@ export default function ContactSection() {
           }`}>
             <div>
               <h3 className="text-2xl font-cyber font-bold text-white mb-6">
-                Let's Start a Conversation
+                Let&apos;s Start a Conversation
               </h3>
               <p className="text-gray-400 leading-relaxed">
-                I'm always open to new projects and collaboration opportunities.
+                I&apos;m always open to new projects and collaboration opportunities.
                 Whether you want to discuss a project, ask technical questions, or just say hello,
-                I'd love to hear from you.
+                I&apos;d love to hear from you.
               </p>
             </div>
 
             {/* 联系信息卡片 */}
             <div className="space-y-4">
               {contactInfo.map((info, index) => (
-                <a
-                  key={info.title}
-                  href={info.link}
-                  className="flex items-center space-x-4 p-4 bg-gradient-to-r from-space-dark to-space-darker rounded-lg border border-accent-green/20 hover:glow transition-all duration-300 transform hover:scale-105"
-                  style={{ animationDelay: `${index * 100}ms` }}
-                >
-                  <div className="text-2xl">{info.icon}</div>
-                  <div>
-                    <h4 className="text-white font-semibold">{info.title}</h4>
-                    <p className="text-gray-400 text-sm">{info.value}</p>
-                  </div>
+                <a key={info.title} href={info.link} style={{ animationDelay: `${index * 100}ms` }}>
+                  <UnicornCard title={info.title} className="w-full">
+                    <div className="flex items-center space-x-3">
+                      <div className="text-2xl">{info.icon}</div>
+                      <p className="text-gray-700 text-sm">{info.value}</p>
+                    </div>
+                  </UnicornCard>
                 </a>
               ))}
             </div>
